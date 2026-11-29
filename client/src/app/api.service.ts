@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class ApiService {
-  private url="http://localhost:3000";
+  private url="https://snake-and-ladder-cgdf.onrender.com";
   constructor(private http:HttpClient) { }
 
   create(){

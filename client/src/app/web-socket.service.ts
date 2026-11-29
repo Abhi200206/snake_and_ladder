@@ -5,7 +5,7 @@ import {webSocket, WebSocketSubject} from 'rxjs/webSocket';
 })
 export class WebSocketService {
   private socket$!:WebSocketSubject<any>;
-  url='ws://localhost:3000';
+  url='ws://snake-and-ladder-cgdf.onrender.com';
   constructor() { }
   connect(){
     if(!this.socket$|| this.socket$.closed)

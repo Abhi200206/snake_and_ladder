@@ -119,6 +119,10 @@ app.get('/snakeandladder',(req,res)=>{
     });
 })
 
+app.get('/health',(req,res)=>{
+    res.send("hello there");
+})
+
 app.use((req, res, next, err) => {
     console.log("error in application : " + err);
     res.status(505);
