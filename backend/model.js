@@ -65,7 +65,7 @@ class Game {
                 else{
                     if(current==6)
                     {
-                        this.current-=1;
+                        this.decrementCurrent();
                     }
                     player.current += current;
                     return {
@@ -79,10 +79,17 @@ class Game {
                     console.log(err);
                 }
             }
+            else{
+
+            }
         }
     }
     getCurrentPlayerChance() {
         return this.players[this.current % this.players.length].playerId;
+    }
+    decrementCurrent()
+    {
+        this.current-=1;
     }
     changeCurrentChance(){
         this.current+=1;
