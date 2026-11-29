@@ -1,0 +1,48 @@
+.board {
+
+    display: grid;
+
+    grid-template-columns: repeat(10, 1fr);
+
+    grid-template-rows: repeat(10, 1fr);
+
+    width: min(100vw, 520px);
+
+    aspect-ratio: 1 / 1;
+
+    border: 3px solid #333;
+
+}
+
+
+
+.cell {
+
+    border: 1px solid #aaa;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #f5e6c8;
+
+    font-size: clamp(8px, 2vw, 16px);
+
+}
+
+.btn{
+    color: orangered;
+    
+}
+.btn:disabled{
+    cursor:not-allowed;
+    color: gray;
+}
+
+.token{
+    border-radius: 50%;
+}
+
+

@@ -1,0 +1,20 @@
+<div>
+    <div>
+        <p>code: {{code}}</p>
+        <p>your PlayerId: <span style="font-weight: bold;">{{playerId}}</span> </p>
+    </div>
+    <div style="padding: 20px 0px 20px 0px;">
+        <h4>Players joined: {{state.players.length}} </h4>
+        <div>
+            players: {{state.players | json}}
+        </div>
+    </div>
+
+    <div>
+        <button (click)="send()" *ngIf="state.startPrivilege===playerId">Start</button>
+    </div>
+    <div>
+        <p style="color: gray;">*note:- Only player created the room can start the game !</p>
+    </div>
+
+</div>
