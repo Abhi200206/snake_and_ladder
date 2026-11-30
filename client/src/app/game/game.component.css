@@ -33,16 +33,48 @@
 }
 
 .btn{
-    color: orangered;
+    color: black;
+    font-size: large;
+    font-weight: bold;
+    background-color: wheat;
+    padding: 20px;
+    border-radius: 8px;
+    font-family: sans-serif;
     
 }
+.btn:hover{
+    cursor: pointer;
+    background-color: rgb(220, 188, 128);
+}
 .btn:disabled{
-    cursor:not-allowed;
-    color: gray;
+    cursor: not-allowed;
+    color: grey;
+    background-color: white;
 }
 
 .token{
     border-radius: 50%;
+}
+
+.reset{
+    padding: 10px 20px 10px 20px;
+    border-radius: 5px;
+    color: white;
+    background-color: black;
+}
+.reset:hover{
+    color: black;
+    background-color: white;
+    cursor: pointer;
+}
+
+.banner{
+    padding: 20px 60px 20px 60px;
+    position:fixed;
+    top: 20px;
+    border-radius: 5px;
+    background-color: gold;
+    font-weight: bold;
 }
 
 

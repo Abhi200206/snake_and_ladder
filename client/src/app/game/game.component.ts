@@ -71,6 +71,17 @@ export class GameComponent {
     });
 
   }
+  reset(){
+    let res=confirm("are you sure to reset the game ?");
+    if(res)
+    {
+      this.webSocApi.sendMessage({
+      type: "reset",
+      code: sessionStorage.getItem('code'),
+      playerId: sessionStorage.getItem('playerId')
+      })
+    }
+  }
   tokenStyle(color: string, num: number) {
     return {
       "background-color": color,

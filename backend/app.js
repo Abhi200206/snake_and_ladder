@@ -40,7 +40,7 @@ wss.on('connection', (ws) => {
                             present:false,
                             play:""
                         }
-                        if(value.sound)
+                        if(value?.sound)
                         {
                             sound.present=true,
                             sound.play=value.play
@@ -60,6 +60,14 @@ wss.on('connection', (ws) => {
                     console.log("error in ws message !");
                     console.log(err);
                 }
+            }
+            else if(obj.type=='reset')
+            {
+                console.log("inside");
+                game.resetGame();
+                game.currentPlayer=game.getCurrentPlayerChance();
+                game.clients.forEach((client) => client.send(JSON.stringify(game)));
+
             }
             else if(game.started){
 

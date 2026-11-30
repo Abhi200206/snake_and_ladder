@@ -84,6 +84,15 @@ class Game {
             }
         }
     }
+    resetGame(){
+        this.players=this.players.map((player)=>{
+            return {
+                ...player,
+                current:0
+            }
+        });
+        this.current=0;
+    }
     getCurrentPlayerChance() {
         return this.players[this.current % this.players.length].playerId;
     }

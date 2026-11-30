@@ -1,4 +1,7 @@
 <div>
+    <div style="text-align: center;padding: 20px;background: linear-gradient(120deg, #344E68, #4568A0, #4B3F72);margin-bottom: 30px;color: white;">
+        <h1>Welcome to Snake & Ladder game !</h1>
+    </div>
     <div>
         <p>code: {{code}}</p>
         <p>your PlayerId: <span style="font-weight: bold;">{{playerId}}</span> </p>
@@ -11,7 +14,7 @@
     </div>
 
     <div>
-        <button (click)="send()" *ngIf="state.startPrivilege===playerId">Start</button>
+        <button class="btn" (click)="send()" *ngIf="state.startPrivilege===playerId">Start</button>
     </div>
     <div>
         <p style="color: gray;">*note:- Only player created the room can start the game !</p>

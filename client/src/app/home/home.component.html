@@ -1,14 +1,14 @@
 <div>
-    <div style="text-align: center;padding: 20px;">
+    <div style="text-align: center;padding: 20px;background: linear-gradient(120deg, #344E68, #4568A0, #4B3F72);margin-bottom: 30px;color: white;">
         <h1>Welcome to Snake & Ladder game !</h1>
     </div>
     <div style="display: flex;justify-content: space-evenly;">
         <div>
-            <button (click)="create()" >Create</button>
+            <button class="btn" (click)="create()" >Create</button>
         </div>
         <div style="display: flex;gap: 20px;">
             <input #code type="text">
-            <button (click)="join(code.value)" >Join</button>
+            <button class="btn" (click)="join(code.value)" >Join</button>
         </div>
     </div>
 </div>
