@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { WebSocketService } from '../web-socket.service';
 import { ApiService } from '../api.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-game',
@@ -20,7 +21,7 @@ export class GameComponent {
   players: any[] = [];
   code: any = sessionStorage.getItem('code') || 0;
   playerId = sessionStorage.getItem('playerId');
-  constructor(private webSocApi: WebSocketService, private apiService: ApiService) {
+  constructor(private webSocApi: WebSocketService, private apiService: ApiService, private router: Router) {
 
   }
   ngOnInit() {
@@ -71,14 +72,21 @@ export class GameComponent {
     });
 
   }
-  reset(){
-    let res=confirm("are you sure to reset the game ?");
-    if(res)
-    {
+  leave() {
+    let val = confirm("Are you sure to leave the game ?");
+    if (val) {
+      sessionStorage.removeItem('code');
+      sessionStorage.removeItem('playerId');
+      this.router.navigate(['home']);
+    }
+  }
+  reset() {
+    let res = confirm("are you sure to reset the game ?");
+    if (res) {
       this.webSocApi.sendMessage({
-      type: "reset",
-      code: sessionStorage.getItem('code'),
-      playerId: sessionStorage.getItem('playerId')
+        type: "reset",
+        code: sessionStorage.getItem('code'),
+        playerId: sessionStorage.getItem('playerId')
       })
     }
   }
